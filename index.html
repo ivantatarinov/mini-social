@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мини-соцсеть</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__left">
+        <a href="#" class="logo" id="logoLink">MINI SOCIAL</a>
+        <nav class="nav">
+          <button class="nav__btn active" data-tab="feed">Лента постов</button>
+          <button class="nav__btn" data-tab="users">Пользователи</button>
+          <button class="nav__btn" data-tab="create-post">Создать пост</button>
+          <button class="nav__btn" data-tab="create-user">Создать пользователя</button>
+        </nav>
+      </div>
+
+      <div class="header__right">
+        <div class="token-box">
+          <input type="password" id="tokenInput" class="input input--small" placeholder="Bearer-токен..." />
+          <button id="saveTokenBtn" class="btn btn--secondary btn--small">Сохранить токен</button>
+        </div>
+
+        <div class="current-user">
+          <span>👤</span>
+          <span id="headerUserName">Гость</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div id="alertBox" class="alert hidden"></div>
+
+    
+    <section id="tab-feed" class="tab-section">
+      <div class="section-header">
+        <h1>Лента постов</h1>
+        <div class="filters">
+          <select id="filterStatus" class="input">
+            <option value="">Все статусы</option>
+            <option value="published">published</option>
+            <option value="draft">draft</option>
+          </select>
+
+          <select id="filterUser" class="input">
+            <option value="">Все авторы</option>
+          </select>
+
+          <select id="sortPosts" class="input">
+            <option value="-created_at">Сначала новые (-created_at)</option>
+            <option value="created_at">Сначала старые (created_at)</option>
+            <option value="title">Заголовок А–Я (title)</option>
+            <option value="-title">Заголовок Я–А (-title)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="postsList" class="posts-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    
+    <section id="tab-post-detail" class="tab-section hidden">
+      <button id="backToFeedBtn" class="btn btn--secondary mb-20">← Назад</button>
+      <div id="postDetailContainer"></div>
+    </section>
+
+   
+    <section id="tab-users" class="tab-section hidden">
+      <h1 class="mb-20">Пользователи</h1>
+      <div id="usersList" class="users-grid"></div>
+    </section>
+
+  
+    <section id="tab-create-post" class="tab-section hidden">
+      <div class="card form-card">
+        <h2>Создать пост</h2>
+        <form id="createPostForm">
+          <div class="form-group">
+            <label for="postAuthorSelect">Автор (User ID)</label>
+            <select id="postAuthorSelect" class="input" required>
+              <option value="">Выберите пользователя...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="postTitle">Заголовок</label>
+            <input type="text" id="postTitle" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="postBody">Текст</label>
+            <textarea id="postBody" class="input" rows="5" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="postStatus">Статус</label>
+            <select id="postStatus" class="input">
+              <option value="published">published</option>
+              <option value="draft">draft</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Опубликовать</button>
+        </form>
+      </div>
+    </section>
+
+   
+    <section id="tab-create-user" class="tab-section hidden">
+      <div class="card form-card">
+        <h2>Создать пользователя</h2>
+        <form id="createUserForm">
+          <div class="form-group">
+            <label for="userName">Имя</label>
+            <input type="text" id="userName" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="userEmail">Email</label>
+            <input type="email" id="userEmail" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="userStatus">Статус</label>
+            <select id="userStatus" class="input">
+              <option value="active">active</option>
+              <option value="inactive">inactive</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Создать</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
